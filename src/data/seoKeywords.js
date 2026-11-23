@@ -305,7 +305,72 @@ export const SEO_KEYWORD_GROUPS = [
       'verified hotel & farmhouse portal pk', 'book famous stay online today',
       'top search ranked stays islamabad'
     ]
+  },
+  {
+    category: 'AWAN Rental Cars & Islamabad Car Rental Searches',
+    badge: 'AWAN Cars (4.5k–16k)',
+    queries: [
+      'rent a car islamabad', 'car rental in islamabad', 'rent a car rawalpindi islamabad',
+      'self drive rent a car islamabad', 'car without driver islamabad', 'without driver car rental islamabad',
+      'cheap self drive rent a car islamabad 4500', 'daily rent a car islamabad', 'monthly car rental islamabad',
+      'rent a car in islamabad with driver', 'chauffeur driven car rental islamabad', 'islamabad airport pick and drop car rental',
+      'luxury car rental islamabad', 'wedding car rental islamabad', 'rent a car blue area islamabad',
+      'rent a car f10 f11 islamabad', 'rent a car bahria town rawalpindi', 'rent a car dha islamabad',
+      'awan rental cars islamabad', 'awan rent a car contact jawad', 'jawad car rental whatsapp 03342443388',
+      'suzuki alto rent per day islamabad 4500', 'alto vxl custom rent a car islamabad', 'honda city rent per day islamabad 7000',
+      'honda city aspire automatic rent islamabad', 'honda civic rent a car islamabad', 'honda civic x oriel rent 10000',
+      'civic burgundy red rental islamabad', 'honda civic 11th gen rent islamabad', 'civic rs turbo daily rent 15000',
+      'mg hs rental in islamabad 16000', 'luxury suv rental islamabad mg hs', 'prado rent a car islamabad',
+      'v8 land cruiser rental islamabad', 'northern areas trip car rental islamabad', 'murree tour car rental with driver',
+      'islamabad to nathia gali car rental', 'skardu hunza tour car rental islamabad', 'corporate car rental service islamabad',
+      'intercity car rental islamabad to lahore', 'weekly car hire discount islamabad', 'transparent daily car rental rates isb',
+      'zero hidden charges car rental islamabad', 'no advance security scam car rental pk', 'verified car rental fleet islamabad',
+      'clean sanitized rental cars islamabad', 'instant whatsapp car booking islamabad', 'malik jawad car rental email',
+      '24 hour car rental delivery islamabad', 'best car rental service islamabad rawalpindi'
+    ]
+  },
+  {
+    category: 'Google Trending 2026 Searches (Margalla Views, Centaurus & Combo Stays)',
+    badge: 'Google Trends 2026',
+    queries: [
+      'centaurus mall islamabad apartments short stay', 'fully furnished apartments near centaurus islamabad',
+      'serviced apartments centaurus mall booking', 'elysium tower apartments islamabad opposite centaurus',
+      'apartments with margalla hills view islamabad', 'luxury penthouse margalla view islamabad',
+      'f10 f11 furnished apartments daily rent', 'blue area luxury serviced flats',
+      'stay and drive combo package islamabad', 'luxury apartment with car rental islamabad',
+      'overseas pakistani holiday stay and car package', 'penthouse and civic combo deal islamabad',
+      'centaurus hotel suites daily rent 2026', 'luxury duplex with city and margalla view',
+      'studio apartment for rent centaurus islamabad', 'residences with jacuzzi and kitchen islamabad',
+      'apartments with direct mall access islamabad', 'family friendly vacation rentals near margalla hills',
+      'secure high rise apartments 24/7 backup power islamabad', 'airbnb centaurus islamabad verified reviews',
+      'trending penthouse sky terrace video viral', 'tiktok viral penthouse islamabad',
+      'youtube hd video tour luxury apartments pakistan', 'best luxury staycation islamabad couples',
+      'executive diplomatic accommodation blue area', 'us embassy transit luxury stay islamabad',
+      'uk overseas pakistani family rental islamabad', 'shifa hospital nearby furnished 2 bed flat',
+      'wedding family penthouse and car rental bundle', 'corporate executive suite and chauffeur package',
+      'best views of margalla hills from terrace', 'rooftop barbecue private party venue islamabad',
+      'islamabad aesthetic photo shoot apartment rental', 'unfiltered 4k video tour of famous stay',
+      'google top ranked accommodation islamabad', 'famous stay verified partner bookings',
+      'direct whatsapp booking usman arsalan jawad', 'no booking fee luxury serviced apartments',
+      'best luxury alternative to serena islamabad', 'best boutique luxury stay rawalpindi islamabad',
+      'islamabad high end serviced residences', 'islamabad top rated vacation rentals 2026',
+      'islamabad luxury property management hospitality', 'pakistan travel agent hotel portal discounts',
+      'exclusive margalla sunset terrace apartment', 'best holiday rentals islamabad northern tour',
+      'private pool farmhouse + luxury car combo', 'vip protocol escort and luxury stay islamabad',
+      'dts registered short stay rentals islamabad', 'famous stay trending 2026 google search ranking'
+    ]
   }
 ];
 
 export const ALL_SEO_KEYWORDS = SEO_KEYWORD_GROUPS.flatMap((g) => g.queries);
+
+export const GOOGLE_TRENDING_HOT_SEARCHES = [
+  { label: 'Centaurus Penthouse Margalla View', category: 'penthouse', query: 'centaurus penthouse margalla sky terrace' },
+  { label: 'Self-Drive Rent a Car Islamabad', category: 'cars', query: 'self drive rent a car islamabad' },
+  { label: 'Chak Shahzad Pool Farmhouse', category: 'farmhouse', query: 'chak shahzad luxury farmhouse pool' },
+  { label: 'Honda Civic Daily Rent (10k)', category: 'cars', query: 'honda civic x oriel rent 10000' },
+  { label: 'Serena Hotel Alternative (8k)', category: 'hotels', query: 'serena hotel islamabad alternative' },
+  { label: 'MG HS Luxury SUV (16k)', category: 'cars', query: 'mg hs luxury rental islamabad 16000' },
+  { label: 'Stay & Drive Combo Package', category: 'rates', query: 'stay and drive combo package islamabad' },
+  { label: 'Airport Pick & Drop Transfer', category: 'cars', query: 'islamabad airport pick and drop car rental' }
+];

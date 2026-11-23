@@ -21,8 +21,10 @@ import {
   Waves,
   MapPin,
   ShieldCheck,
-  Star
+  Star,
+  Car
 } from 'lucide-react';
+import { GOOGLE_TRENDING_HOT_SEARCHES } from '../data/seoKeywords';
 
 export default function FamousSearchBar({
   onSelectRoom,
@@ -102,6 +104,15 @@ export default function FamousSearchBar({
       category: 'agents', 
       action: 'agents',
       desc: 'Direct WhatsApp booking with authorized hosts'
+    },
+    { 
+      id: 'awan-rental-cars-key', 
+      label: 'AWAN Rental Cars', 
+      icon: Car, 
+      tag: 'Jawad (4.5k–16k)', 
+      category: 'cars', 
+      action: 'cars',
+      desc: 'Islamabad car rental fleet (Alto, City, Civic, MG HS) with Jawad'
     }
   ];
 
@@ -145,6 +156,9 @@ export default function FamousSearchBar({
     } else if (key.action === 'agents') {
       const el = document.getElementById('agent-concierge-desk');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
+    } else if (key.action === 'cars') {
+      const el = document.getElementById('awan-rental-cars');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
     } else if (key.room && onSelectRoom) {
       onSelectRoom(key.room);
     }
@@ -187,6 +201,7 @@ export default function FamousSearchBar({
   const isMatchingTwoBed = queryLower.includes('two') || queryLower.includes('2') || queryLower.includes('15') || queryLower.includes('15k') || queryLower.includes('double');
   const isMatchingVideos = queryLower.includes('video') || queryLower.includes('tour') || queryLower.includes('walk') || queryLower.includes('15') || queryLower.includes('live') || queryLower.includes('cinema');
   const isMatchingAgents = queryLower.includes('agent') || queryLower.includes('usman') || queryLower.includes('arsalan') || queryLower.includes('whatsapp') || queryLower.includes('contact') || queryLower.includes('call') || queryLower.includes('number');
+  const isMatchingCars = queryLower.includes('car') || queryLower.includes('awan') || queryLower.includes('jawad') || queryLower.includes('rental') || queryLower.includes('drive') || queryLower.includes('alto') || queryLower.includes('civic') || queryLower.includes('corolla') || queryLower.includes('mg') || queryLower.includes('chauffeur') || queryLower.includes('transport') || queryLower.includes('airport pick');
 
   return (
     <div id="famous-search-console" className="relative z-20 mb-8 rounded-3xl border-2 border-[#D4AF37]/50 bg-gradient-to-r from-white via-[#FFFDF8] to-[#FAF6ED] p-4 sm:p-6 shadow-xl shadow-[#D4AF37]/15 backdrop-blur-md">
@@ -297,6 +312,24 @@ export default function FamousSearchBar({
         </button>
 
         <button
+          onClick={() => {
+            setActiveCategory('cars');
+            setSearchQuery('AWAN Rental Cars Islamabad');
+            setActiveKey('awan-rental-cars-key');
+            const el = document.getElementById('awan-rental-cars');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }}
+          className={`flex items-center gap-1.5 rounded-xl px-3 py-1 transition-all ${
+            activeCategory === 'cars'
+              ? 'bg-blue-700 text-white shadow-xs'
+              : 'bg-white text-slate-700 hover:text-blue-700 border border-blue-300'
+          }`}
+        >
+          <Car className="h-3.5 w-3.5 text-blue-600" />
+          <span>AWAN Cars (4.5k–16k)</span>
+        </button>
+
+        <button
           onClick={() => setActiveCategory('rates')}
           className={`rounded-xl px-3 py-1 transition-all ${
             activeCategory === 'rates'
@@ -317,7 +350,7 @@ export default function FamousSearchBar({
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search: Islamabad Famous Hotels, Farmhouse with Pool, 50k Penthouse, Serena alternative, Single 8k, Two Bed 15k..."
+          placeholder="Search: Islamabad Famous Hotels, Farmhouse with Pool, 50k Penthouse, AWAN Rental Cars, Civic, Alto, Serena alternative..."
           className="w-full rounded-2xl border-2 border-[#D4AF37]/45 bg-white py-3.5 pl-12 pr-12 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:border-[#D4AF37] focus:outline-none focus:ring-4 focus:ring-[#D4AF37]/20 shadow-inner transition-all"
         />
         {searchQuery && (
@@ -329,6 +362,42 @@ export default function FamousSearchBar({
             <X className="h-4 w-4" />
           </button>
         )}
+      </div>
+
+      {/* Google Trending Searches 2026 Live Chips */}
+      <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-[11px]">
+        <span className="shrink-0 inline-flex items-center gap-1 font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">
+          <Flame className="h-3 w-3" /> Trending 2026
+        </span>
+        {GOOGLE_TRENDING_HOT_SEARCHES.map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            onClick={() => {
+              setSearchQuery(item.query);
+              if (item.category === 'cars') {
+                setActiveCategory('cars');
+                setActiveKey('awan-rental-cars-key');
+                const el = document.getElementById('awan-rental-cars');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              } else if (item.category === 'penthouse') {
+                setActiveCategory('penthouse');
+                setActiveKey('penthouse-50k');
+                if (penthouseRoom && onSelectRoom) onSelectRoom(penthouseRoom);
+              } else if (item.category === 'farmhouse') {
+                setActiveCategory('farmhouse');
+                setActiveKey('luxury-farmhouse');
+                if (farmhouseRoom && onSelectRoom) onSelectRoom(farmhouseRoom);
+              } else if (item.category === 'hotels') {
+                setActiveCategory('hotels');
+                setActiveKey('famous-hotels');
+              }
+            }}
+            className="shrink-0 inline-flex items-center gap-1 bg-white hover:bg-[#FFFDF7] text-slate-700 hover:text-[#8C6207] border border-[#D4AF37]/35 rounded-full px-2.5 py-0.5 font-semibold transition-all hover:border-[#D4AF37]"
+          >
+            <span>{item.label}</span>
+          </button>
+        ))}
       </div>
 
       {/* Famous Search Key Quick Hotlinks */}
@@ -603,6 +672,46 @@ export default function FamousSearchBar({
                   >
                     Arsalan
                   </a>
+                </div>
+              </div>
+            )}
+
+            {/* 8. AWAN Rental Cars Match */}
+            {isMatchingCars && (
+              <div className="rounded-xl border border-blue-300 bg-blue-50/50 p-3 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-1 mb-1">
+                    <span className="inline-flex items-center gap-1 rounded bg-blue-200/80 px-2 py-0.5 text-[10px] font-extrabold text-blue-900">
+                      <Car className="h-3 w-3" /> AWAN RENTAL CARS
+                    </span>
+                    <span className="text-[11px] font-mono font-bold text-blue-800">4.5k–16k / day</span>
+                  </div>
+                  <h4 className="font-serif font-bold text-slate-900 text-xs">
+                    Islamabad Car Rental Fleet (Self-Drive &amp; Chauffeur)
+                  </h4>
+                  <p className="text-[11px] text-slate-600 mt-1 line-clamp-2">
+                    Suzuki Alto, Honda City, Civic X &amp; 11th Gen, MG HS SUV. Direct booking with Jawad on WhatsApp.
+                  </p>
+                </div>
+                <div className="mt-2.5 pt-2 border-t border-blue-200/70 flex items-center justify-between">
+                  <a
+                    href="https://wa.me/923342443388?text=Hello%20Jawad%2C%20I%20am%20inquiring%20about%20booking%20a%20car%20from%20AWAN%20RENTAL%20CARS%20Islamabad."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-bold text-emerald-700 hover:underline flex items-center gap-1"
+                  >
+                    <span>WhatsApp Jawad</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <button
+                    onClick={() => {
+                      const el = document.getElementById('awan-rental-cars');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="bg-blue-800 text-white rounded-lg px-2.5 py-1 text-[11px] font-bold hover:bg-blue-900 transition-colors"
+                  >
+                    View Fleet →
+                  </button>
                 </div>
               </div>
             )}

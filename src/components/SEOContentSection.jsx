@@ -18,7 +18,8 @@ import {
   UtensilsCrossed,
   ArrowRight,
   ExternalLink,
-  Search
+  Search,
+  Car
 } from 'lucide-react';
 import { SEO_KEYWORD_GROUPS, ALL_SEO_KEYWORDS } from '../data/seoKeywords';
 
@@ -58,6 +59,10 @@ export default function SEOContentSection({
     {
       q: "Are the listings on Famous Stay officially verified and DTS accredited?",
       a: "Yes. Famous Stay is compliant with Department of Tourist Services (DTS) license ISB-4921 and Travel Agents Association of Pakistan (TAAP) code #2841. Every hotel suite, penthouse, and farmhouse is physically inspected and verified for safety, hygiene, and luxury hospitality."
+    },
+    {
+      q: "Can I rent self-drive or chauffeur-driven cars in Islamabad through AWAN RENTAL CARS?",
+      a: "Yes! Famous Stay features AWAN RENTAL CARS providing a verified Islamabad fleet: Suzuki Alto (Rs. 4,500/day), Honda City (Rs. 7,000/day), Civic X (Rs. 10,000/day), Civic 11th Gen (Rs. 14,000–15,000/day), and MG HS Luxury SUV (Rs. 16,000/day). Available with professional chauffeur or self-drive, and discounted Stay & Drive combo packages with our luxury penthouses. Book directly with Jawad on WhatsApp at 0334 2443388."
     }
   ];
 
@@ -89,8 +94,8 @@ export default function SEOContentSection({
         </div>
       </div>
 
-      {/* 3 Core Destination Pillars: Famous Hotels, Farmhouses, Penthouse */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+      {/* 4 Core Destination Pillars: Famous Hotels, Farmhouses, Penthouse & AWAN Rental Cars */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         {/* 1. Islamabad Famous Hotels */}
         <article className="rounded-2xl border border-[#D4AF37]/35 bg-[#FAF9F5]/70 p-5 hover:border-[#D4AF37] transition-all flex flex-col justify-between">
           <div>
@@ -172,6 +177,34 @@ export default function SEOContentSection({
               <span>Book 50k Penthouse</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
+          </div>
+        </article>
+
+        {/* 4. AWAN RENTAL CARS */}
+        <article className="rounded-2xl border border-blue-300 bg-blue-50/30 p-5 hover:border-blue-500 transition-all flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-900 bg-blue-100 px-2 py-0.5 rounded-md border border-blue-300 flex items-center gap-1">
+                <Car className="h-3 w-3" /> AWAN Rental Cars
+              </span>
+              <span className="text-xs font-mono font-bold text-blue-800">From Rs. 4.5k/day</span>
+            </div>
+            <h3 className="font-serif text-lg font-bold text-slate-900">
+              Islamabad Car Rental Fleet
+            </h3>
+            <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+              Rent clean, reliable self-drive or chauffeur-driven cars in Islamabad &amp; Rawalpindi. Suzuki Alto (4.5k), Honda City (7k), Civic X (10k), Civic 11th Gen (14k–15k), and MG HS Luxury SUV (16k). Direct WhatsApp booking with Jawad.
+            </p>
+          </div>
+          <div className="mt-4 pt-3 border-t border-blue-200/60 flex items-center justify-between">
+            <span className="text-[11px] font-bold text-blue-800">Jawad: 0334 2443388</span>
+            <a
+              href="#awan-rental-cars"
+              className="text-xs font-bold text-blue-800 hover:underline flex items-center gap-1"
+            >
+              <span>View Fleet</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </article>
       </div>
