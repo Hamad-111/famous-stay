@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Search, 
-  Sparkles, 
   X, 
   Flame, 
   Bed, 
@@ -209,28 +208,19 @@ export default function FamousSearchBar({
     isMatchingCars;
 
   return (
-    <div id="famous-search-console" className="relative z-20 mb-8 rounded-3xl border-2 border-[#D4AF37]/50 bg-gradient-to-r from-white via-[#FFFDF8] to-[#FAF6ED] p-4 sm:p-6 shadow-xl shadow-[#D4AF37]/15 backdrop-blur-md">
+    <div id="famous-search-console" className="relative z-20 mb-8 rounded-3xl border border-[#D4AF37]/35 bg-white p-4 sm:p-6 shadow-sm">
       {/* Search Console Header */}
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#FFF4D4] via-[#F5E6B8] to-[#E5C07B] text-[#8C6207] shadow-sm border border-[#D4AF37]/45">
-            <Compass className="h-5 w-5" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FAF6EA] text-[#8C6207] border border-[#D4AF37]/35">
+            <Compass className="h-4.5 w-4.5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="font-serif text-base sm:text-lg font-bold text-slate-900 tracking-tight">
-                Famous Search Console
-              </h2>
-              <span className="rounded-full bg-rose-600 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 shadow-xs">
-                Islamabad Hotspots
-              </span>
-              <span className="hidden md:inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 border border-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                Hotels • Farmhouse • Penthouse
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500 mt-0.5">
-              Targeted search engine for Islamabad Famous Hotels, Chak Shahzad Farmhouses with Pool & Trending Margalla Penthouses
+            <h2 className="font-serif text-lg sm:text-xl font-bold text-slate-950 tracking-tight">
+              Search Stays, Farmhouses &amp; Rental Cars
+            </h2>
+            <p className="text-[11px] text-slate-500">
+              Filter by hotel sector, swimming pool villa, Margalla penthouse, or AWAN Rental Cars
             </p>
           </div>
         </div>
@@ -239,31 +229,27 @@ export default function FamousSearchBar({
           {searchQuery && (
             <button
               onClick={handleCopySearchLink}
-              className="flex items-center gap-1 text-[11px] font-bold text-[#8C6207] bg-white px-2.5 py-1 rounded-xl border border-[#D4AF37]/35 hover:bg-[#FAF6EA] transition-all shadow-xs"
+              className="flex items-center gap-1 text-[11px] font-bold text-[#8C6207] bg-[#FAF9F5] px-2.5 py-1 rounded-xl border border-[#D4AF37]/35 hover:bg-[#FAF6EA] transition-all"
               title="Copy shareable Search URL"
             >
               <Share2 className="h-3 w-3" />
-              <span>{copiedLink ? 'Link Copied!' : 'Share Search'}</span>
+              <span>{copiedLink ? 'Copied!' : 'Share'}</span>
             </button>
           )}
-          <div className="text-[11px] font-bold text-[#8C6207] bg-[#FFF8E6] px-2.5 py-1 rounded-xl border border-[#D4AF37]/35 shadow-xs flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[#8C6207]" />
-            <span>SEO Key Engine</span>
-          </div>
         </div>
       </div>
 
-      {/* Category Filter Pills (Hotels • Farmhouse • Penthouse • Rates) */}
+      {/* Category Filter Pills */}
       <div className="mb-3 flex flex-wrap items-center gap-1.5 text-xs font-bold">
         <button
           onClick={() => setActiveCategory('all')}
-          className={`rounded-xl px-3 py-1 transition-all ${
+          className={`rounded-full px-3.5 py-1.5 transition-all ${
             activeCategory === 'all'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'bg-white text-slate-600 hover:text-slate-950 border border-slate-200'
+              ? 'bg-slate-950 text-[#F7E5A9]'
+              : 'bg-[#FAF9F5] text-slate-600 hover:text-slate-950 border border-slate-200'
           }`}
         >
-          🌟 All Keys
+          All
         </button>
 
         <button
@@ -272,14 +258,14 @@ export default function FamousSearchBar({
             setSearchQuery('Islamabad Famous Hotels');
             setActiveKey('famous-hotels');
           }}
-          className={`flex items-center gap-1.5 rounded-xl px-3 py-1 transition-all ${
+          className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-all ${
             activeCategory === 'hotels'
-              ? 'bg-[#8C6207] text-white shadow-xs'
-              : 'bg-white text-slate-700 hover:text-[#8C6207] border border-[#D4AF37]/40'
+              ? 'bg-[#8C6207] text-white'
+              : 'bg-[#FAF9F5] text-slate-700 hover:text-[#8C6207] border border-[#D4AF37]/30'
           }`}
         >
           <Building2 className="h-3.5 w-3.5 text-[#D4AF37]" />
-          <span>Famous Hotels</span>
+          <span>Hotels (8k–15k)</span>
         </button>
 
         <button
@@ -289,14 +275,14 @@ export default function FamousSearchBar({
             setActiveKey('luxury-farmhouse');
             if (farmhouseRoom && onSelectRoom) onSelectRoom(farmhouseRoom);
           }}
-          className={`flex items-center gap-1.5 rounded-xl px-3 py-1 transition-all ${
+          className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-all ${
             activeCategory === 'farmhouse'
-              ? 'bg-emerald-800 text-white shadow-xs'
-              : 'bg-white text-slate-700 hover:text-emerald-800 border border-emerald-300'
+              ? 'bg-emerald-800 text-white'
+              : 'bg-[#FAF9F5] text-slate-700 hover:text-emerald-800 border border-emerald-200'
           }`}
         >
           <Trees className="h-3.5 w-3.5 text-emerald-600" />
-          <span>Luxury Farmhouse</span>
+          <span>Pool Farmhouses</span>
         </button>
 
         <button
@@ -306,14 +292,14 @@ export default function FamousSearchBar({
             setActiveKey('penthouse-50k');
             if (penthouseRoom && onSelectRoom) onSelectRoom(penthouseRoom);
           }}
-          className={`flex items-center gap-1.5 rounded-xl px-3 py-1 transition-all ${
+          className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-all ${
             activeCategory === 'penthouse'
-              ? 'bg-rose-700 text-white shadow-xs'
-              : 'bg-white text-slate-700 hover:text-rose-700 border border-rose-300'
+              ? 'bg-rose-700 text-white'
+              : 'bg-[#FAF9F5] text-slate-700 hover:text-rose-700 border border-rose-200'
           }`}
         >
           <Crown className="h-3.5 w-3.5 text-rose-600" />
-          <span>Trending Penthouse</span>
+          <span>Penthouse (50k)</span>
         </button>
 
         <button
@@ -324,10 +310,10 @@ export default function FamousSearchBar({
             const el = document.getElementById('awan-rental-cars');
             if (el) el.scrollIntoView({ behavior: 'smooth' });
           }}
-          className={`flex items-center gap-1.5 rounded-xl px-3 py-1 transition-all ${
+          className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-all ${
             activeCategory === 'cars'
-              ? 'bg-blue-700 text-white shadow-xs'
-              : 'bg-white text-slate-700 hover:text-blue-700 border border-blue-300'
+              ? 'bg-blue-800 text-white'
+              : 'bg-[#FAF9F5] text-slate-700 hover:text-blue-800 border border-blue-200'
           }`}
         >
           <Car className="h-3.5 w-3.5 text-blue-600" />
@@ -336,13 +322,13 @@ export default function FamousSearchBar({
 
         <button
           onClick={() => setActiveCategory('rates')}
-          className={`rounded-xl px-3 py-1 transition-all ${
+          className={`rounded-full px-3.5 py-1.5 transition-all ${
             activeCategory === 'rates'
-              ? 'bg-[#D4AF37] text-slate-950 font-extrabold shadow-xs'
-              : 'bg-white text-slate-600 hover:text-slate-950 border border-slate-200'
+              ? 'bg-[#D4AF37] text-slate-950 font-extrabold'
+              : 'bg-[#FAF9F5] text-slate-600 hover:text-slate-950 border border-slate-200'
           }`}
         >
-          Fixed Rates (8k / 15k / 50k)
+          Daily Rates
         </button>
       </div>
 
@@ -355,8 +341,8 @@ export default function FamousSearchBar({
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search: Islamabad Famous Hotels, Farmhouse with Pool, 50k Penthouse, AWAN Rental Cars, Civic, Alto, Serena alternative..."
-          className="w-full rounded-2xl border-2 border-[#D4AF37]/45 bg-white py-3.5 pl-12 pr-12 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:border-[#D4AF37] focus:outline-none focus:ring-4 focus:ring-[#D4AF37]/20 shadow-inner transition-all"
+          placeholder="Search hotels, Chak Shahzad farmhouse, 50k penthouse, Honda Civic, Alto..."
+          className="w-full rounded-2xl border border-[#D4AF37]/45 bg-[#FAF9F5]/60 focus:bg-white py-3.5 pl-12 pr-12 text-xs sm:text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#D4AF37] focus:outline-none focus:ring-4 focus:ring-[#D4AF37]/15 transition-all"
         />
         {searchQuery && (
           <button
@@ -369,10 +355,10 @@ export default function FamousSearchBar({
         )}
       </div>
 
-      {/* Google Trending Searches 2026 Live Chips */}
-      <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-[11px]">
-        <span className="shrink-0 inline-flex items-center gap-1 font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">
-          <Flame className="h-3 w-3" /> Trending 2026
+      {/* Google Trending Searches Single Compact Row */}
+      <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-[11px]">
+        <span className="shrink-0 inline-flex items-center gap-1 font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">
+          <Flame className="h-3 w-3" /> Trending
         </span>
         {GOOGLE_TRENDING_HOT_SEARCHES.map((item) => (
           <button
@@ -398,21 +384,16 @@ export default function FamousSearchBar({
                 setActiveKey('famous-hotels');
               }
             }}
-            className="shrink-0 inline-flex items-center gap-1 bg-white hover:bg-[#FFFDF7] text-slate-700 hover:text-[#8C6207] border border-[#D4AF37]/35 rounded-full px-2.5 py-0.5 font-semibold transition-all hover:border-[#D4AF37]"
+            className="shrink-0 inline-flex items-center gap-1 bg-[#FAF9F5] hover:bg-white text-slate-700 hover:text-[#8C6207] border border-slate-200 hover:border-[#D4AF37] rounded-full px-2.5 py-0.5 font-medium transition-all"
           >
             <span>{item.label}</span>
           </button>
         ))}
       </div>
 
-      {/* Famous Search Key Quick Hotlinks */}
-      <div className="mt-3.5">
-        <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-2 flex items-center justify-between">
-          <span>Famous Search Keys (Click to Filter):</span>
-          <span className="text-[9px] font-mono text-[#8C6207]">{filteredKeys.length} Keys Filtered</span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Category Quick Shortcuts (only shown when filtered or toggled compactly) */}
+      {activeCategory !== 'all' && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           {filteredKeys.map((key) => {
             const Icon = key.icon;
             const isSelected = activeKey === key.id;
@@ -420,24 +401,19 @@ export default function FamousSearchBar({
               <button
                 key={key.id}
                 onClick={() => handleKeyClick(key)}
-                className={`group flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all shadow-xs ${
+                className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
                   isSelected
-                    ? 'bg-[#8C6207] text-white ring-2 ring-[#8C6207]/40 scale-105 shadow-sm'
-                    : 'bg-white hover:bg-[#FFFDF7] text-slate-800 border border-[#D4AF37]/40 hover:border-[#D4AF37]'
+                    ? 'bg-[#8C6207] text-white'
+                    : 'bg-[#FAF9F5] hover:bg-white text-slate-800 border border-[#D4AF37]/35 hover:border-[#D4AF37]'
                 }`}
               >
                 <Icon className={`h-3.5 w-3.5 ${isSelected ? 'text-[#F5E6B8]' : 'text-[#8C6207]'}`} />
                 <span>{key.label}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-md ${
-                  isSelected ? 'bg-black/25 text-white' : 'bg-[#FAF6EA] text-[#8C6207] border border-[#D4AF37]/30'
-                }`}>
-                  {key.tag}
-                </span>
               </button>
             );
           })}
         </div>
-      </div>
+      )}
 
       {/* Live Match Notification & Instant Action Cards */}
       {searchQuery && (

@@ -1,11 +1,13 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import {
-  Crown,
   TrendingUp,
   ShieldCheck,
   PhoneCall,
   Play,
-  Car
+  Car,
+  Crown,
+  Sparkles,
+  MessageCircle
 } from 'lucide-react';
 import Header from './components/Header';
 import Toast from './components/Toast';
@@ -213,133 +215,135 @@ export default function App() {
       <main className="flex-1 pb-28 sm:pb-20">
         {activeTab === 'explore' && (
           <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 animate-in fade-in duration-300">
-            {/* STREAMLINED LUXURY HERO BANNER */}
-            <div className="relative mb-6 sm:mb-8 overflow-hidden rounded-2xl sm:rounded-3xl border border-[#D4AF37]/35 bg-gradient-to-r from-[#FFFDF8] via-white to-[#FAF6ED] p-4 sm:p-10 text-center shadow-lg shadow-[#D4AF37]/10">
-              {/* Radial ambient glow */}
-              <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-[600px] rounded-full bg-[#D4AF37]/15 blur-[100px]"></div>
+            {/* CLEAN EDITORIAL LUXURY HERO SHOWCASE */}
+            <section className="relative mb-7 sm:mb-9 overflow-hidden rounded-3xl border border-[#D4AF37]/30 bg-white p-5 sm:p-8 lg:p-10 shadow-sm">
+              <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#D4AF37]/10 blur-[90px]" />
 
-              <div className="relative z-10 max-w-3xl mx-auto">
-                <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-rose-700 text-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider shadow-md">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+                {/* Left Column: Clean Copy, Actions & Direct Hosts */}
+                <div className="lg:col-span-7 text-center lg:text-left">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#FFFDF6] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#8C6207]">
+                    <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <span>Islamabad • Suites, Pool Villas &amp; AWAN Fleet</span>
+                  </div>
+
+                  <h1 className="mt-4 font-serif text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.12]">
+                    Famous Stay Islamabad
+                    <span className="block mt-1 gold-gradient-text">
+                      Luxury Penthouse &amp; Stays
                     </span>
-                    <span>🔥 #1 Trending Penthouse in Pakistan</span>
+                  </h1>
+
+                  <p className="mt-3.5 text-sm sm:text-base text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Private Margalla rooftop penthouse, 5-star hotel suites from <strong className="text-slate-900">Rs. 8k/day</strong>, Chak Shahzad pool farmhouses, and daily <strong className="text-slate-900">AWAN Rental Cars</strong> from <strong className="text-slate-900">Rs. 4.5k/day</strong>.
+                  </p>
+
+                  {/* 3 Clean Primary Actions */}
+                  <div className="mt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+                    <button
+                      onClick={() => {
+                        const el = document.getElementById('primary-cinema-player') || document.getElementById('apartment-video-showcase');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="gold-btn flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-xs sm:text-sm font-bold text-slate-950 w-full sm:w-auto"
+                    >
+                      <Play className="h-4 w-4 fill-current" />
+                      <span>Watch 15 Video Tours</span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        const el = document.getElementById('awan-rental-cars');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="flex items-center justify-center gap-2 rounded-2xl bg-slate-950 hover:bg-slate-800 text-[#F7E5A9] px-5 py-3 text-xs sm:text-sm font-bold transition-colors w-full sm:w-auto"
+                    >
+                      <Car className="h-4 w-4 text-[#D4AF37]" />
+                      <span>AWAN Rental Cars</span>
+                    </button>
+
+                    <a
+                      href="https://wa.me/923480964370?text=Hello%20Usman%2C%20I%20want%20to%20inquire%20about%20booking%20a%20stay%20on%20Famous%20Stay%20Islamabad."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 rounded-2xl border border-[#25D366]/50 bg-[#25D366]/10 hover:bg-[#25D366] text-[#128C7E] hover:text-white px-4 py-3 text-xs sm:text-sm font-bold transition-all w-full sm:w-auto"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>WhatsApp Concierge</span>
+                    </a>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/40 bg-white px-3 py-1 text-xs font-bold text-slate-800 shadow-sm">
-                    <img
-                      src="/agent-usman.jpg"
-                      alt="Agent Usman"
-                      className="h-5 w-5 rounded-full object-cover object-[center_12%] border border-[#25D366]"
-                    />
-                    <span>Host: <strong className="text-[#8C6207]">Agent Usman</strong></span>
-                    <span className="text-emerald-600 font-mono font-bold">(0348 0964370)</span>
+                  {/* Clean Minimalist Direct Contact Strip */}
+                  <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2.5 text-xs">
+                    <a
+                      href="https://wa.me/923480964370"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-slate-700 hover:text-[#8C6207] transition-colors"
+                    >
+                      <img src="/agent-usman.jpg" alt="Agent Usman" className="h-7 w-7 rounded-full object-cover object-[center_12%] border border-[#D4AF37]/60" />
+                      <span><strong>Usman</strong> <span className="font-mono text-emerald-700 font-semibold">0348 0964370</span></span>
+                    </a>
+
+                    <a
+                      href="https://wa.me/923180985887"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-slate-700 hover:text-[#8C6207] transition-colors"
+                    >
+                      <img src="/agent-arsalan.jpg" alt="Arsalan Jutt" className="h-7 w-7 rounded-full object-cover object-[center_20%] border border-[#D4AF37]/60" />
+                      <span><strong>Arsalan</strong> <span className="font-mono text-emerald-700 font-semibold">+92 318 0985887</span></span>
+                    </a>
+
+                    <a
+                      href="https://wa.me/923342443388"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-slate-700 hover:text-[#8C6207] transition-colors"
+                    >
+                      <img src="/agent-jawad.jpg" alt="Jawad AWAN Cars" className="h-7 w-7 rounded-full object-cover object-[center_20%] border border-[#25D366]/70" />
+                      <span><strong>Jawad (Cars)</strong> <span className="font-mono text-emerald-700 font-semibold">0334 2443388</span></span>
+                    </a>
                   </div>
+                </div>
 
-                  <a
-                    href="https://wa.me/923180985887?text=Hello%20Arsalan%2C%20I%20am%20inquiring%20about%20the%20Trending%20Luxury%20Penthouse%20on%20Famous%20Stay."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/40 bg-white hover:bg-[#25D366]/10 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm transition-all"
+                {/* Right Column: Visual Architectural Preview Card */}
+                <div className="lg:col-span-5">
+                  <div
+                    onClick={() => {
+                      const el = document.getElementById('primary-cinema-player') || document.getElementById('apartment-video-showcase');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="group relative cursor-pointer overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-slate-900 shadow-lg aspect-[16/11]"
                   >
                     <img
-                      src="/agent-arsalan.jpg"
-                      alt="Agent Arsalan Jutt"
-                      className="h-5 w-5 rounded-full object-cover object-[center_20%] border border-[#25D366]"
+                      src="/apartment/trending-living-media.jpg"
+                      alt="Famous Stay Islamabad Trending Penthouse & Margalla Sky Terrace"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <span>Agent: <strong className="text-[#8C6207]">Arsalan Jutt</strong></span>
-                    <span className="text-emerald-600 font-mono font-bold">(+92 318 0985887)</span>
-                  </a>
-                </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
 
-                <h1 className="mt-4 font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight leading-tight">
-                  <span className="block text-sm sm:text-base font-sans font-extrabold uppercase tracking-[0.18em] text-[#8C6207] mb-1.5">
-                    Famous Stay Islamabad • Top Hotels &amp; Pool Farmhouses
-                  </span>
-                  Trending Luxury Penthouse <br className="hidden sm:inline" />
-                  <span className="gold-gradient-text">&amp; Margalla Sky Terrace</span>
-                </h1>
+                    <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-sm px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-900 shadow-sm">
+                      <span className="h-2 w-2 rounded-full bg-rose-600" />
+                      <span>#1 Margalla Penthouse</span>
+                    </div>
 
-                {/* Fixed Rates Pill Bar */}
-                <div className="mt-3 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-white/95 border border-[#D4AF37]/50 px-3.5 py-1.5 text-xs font-bold text-slate-800 shadow-sm">
-                  <span className="text-[#8C6207]">Official Daily Rates:</span>
-                  <span className="rounded-lg bg-[#FAF6EA] px-2 py-0.5 border border-[#D4AF37]/30 font-mono text-slate-900">
-                    Single Bed: <strong>Rs. 8k/day</strong>
-                  </span>
-                  <span className="rounded-lg bg-[#FAF6EA] px-2 py-0.5 border border-[#D4AF37]/30 font-mono text-slate-900">
-                    Two Bed: <strong>Rs. 15k/day</strong>
-                  </span>
-                  <span className="rounded-lg bg-[#FFF4D4] px-2 py-0.5 border border-[#D4AF37]/50 font-mono text-[#8C6207] font-extrabold">
-                    Penthouse: <strong>Rs. 50k/day</strong>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const el = document.getElementById('awan-rental-cars');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className="rounded-lg bg-slate-950 px-2.5 py-0.5 font-mono text-[#F7E5A9] font-extrabold hover:bg-slate-800 transition-colors"
-                  >
-                    AWAN Cars: <strong>Rs. 4.5k–16k/day</strong>
-                  </button>
-                </div>
-
-                <p className="mt-3 text-xs sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
-                  Private open-air barbecue terrace with Margalla mountain views, sculpted wave ambient LED lounge, and 15 live video walkthroughs. Guaranteed <strong className="text-[#8C6207] font-bold">18% agent wholesale commission in PKR</strong>.
-                </p>
-
-                {/* Quick Action Buttons */}
-                <div className="mt-5 grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-                  <button
-                    onClick={() => {
-                      const el = document.getElementById('primary-cinema-player');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className="gold-btn flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-xs sm:text-sm font-bold text-slate-950 shadow-md shadow-[#D4AF37]/20 w-full sm:w-auto"
-                  >
-                    <Play className="h-4 w-4 fill-current ml-0.5" />
-                    <span>Watch Main Player</span>
-                  </button>
-
-                  <a
-                    href="https://wa.me/923480964370?text=Hello%20Usman%2C%20I%20am%20watching%20the%2015%20video%20tours%20and%20want%20to%20inquire%20about%20booking%20the%20luxury%20suite."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/40 px-4 py-3 text-xs sm:text-sm font-bold text-[#128C7E] hover:bg-[#25D366] hover:text-white transition-all shadow-sm w-full sm:w-auto"
-                  >
-                    <svg className="h-4 w-4 fill-current shrink-0" viewBox="0 0 24 24">
-                      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.79 14.28c-.24.67-1.39 1.28-1.92 1.36-.51.08-1.16.12-3.37-.8-2.69-1.12-4.4-3.86-4.53-4.04-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.53-.33.71-.33.18 0 .35.01.5.01.16 0 .38-.06.59.45.22.53.76 1.86.83 2 .07.14.12.31.02.5-.1.19-.15.31-.3.49-.15.18-.32.4-.46.54-.15.15-.31.31-.13.62.18.31.8 1.31 1.71 2.12 1.17 1.04 2.16 1.36 2.47 1.51.31.15.49.13.67-.08.18-.21.78-.91.99-1.22.21-.31.42-.26.71-.15.29.11 1.86.88 2.18 1.04.32.16.53.24.61.37.08.13.08.76-.16 1.43z"/>
-                    </svg>
-                    <span>WhatsApp Usman (0348 0964370)</span>
-                  </a>
-
-                  <button
-                    onClick={() => {
-                      const el = document.getElementById('awan-rental-cars');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className="flex items-center justify-center gap-2 rounded-2xl bg-slate-950 hover:bg-slate-800 text-[#F7E5A9] px-4 py-3 text-xs sm:text-sm font-bold shadow-sm transition-all w-full sm:w-auto"
-                  >
-                    <Car className="h-4 w-4 text-[#D4AF37] shrink-0" />
-                    <span>AWAN Rental Cars</span>
-                  </button>
-
-                  <a
-                    href="https://wa.me/923180985887?text=Hello%20Arsalan%2C%20I%20am%20watching%20the%2015%20video%20tours%20and%20want%20to%20inquire%20about%20booking%20the%20luxury%20suite."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/40 px-4 py-3 text-xs sm:text-sm font-bold text-[#128C7E] hover:bg-[#25D366] hover:text-white transition-all shadow-sm w-full sm:w-auto"
-                  >
-                    <svg className="h-4 w-4 fill-current shrink-0" viewBox="0 0 24 24">
-                      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.79 14.28c-.24.67-1.39 1.28-1.92 1.36-.51.08-1.16.12-3.37-.8-2.69-1.12-4.4-3.86-4.53-4.04-.13-.18-1.07-1.42-1.07-2.71 0-1.29.68-1.92.92-2.18.24-.26.53-.33.71-.33.18 0 .35.01.5.01.16 0 .38-.06.59.45.22.53.76 1.86.83 2 .07.14.12.31.02.5-.1.19-.15.31-.3.49-.15.18-.32.4-.46.54-.15.15-.31.31-.13.62.18.31.8 1.31 1.71 2.12 1.17 1.04 2.16 1.36 2.47 1.51.31.15.49.13.67-.08.18-.21.78-.91.99-1.22.21-.31.42-.26.71-.15.29.11 1.86.88 2.18 1.04.32.16.53.24.61.37.08.13.08.76-.16 1.43z"/>
-                    </svg>
-                    <span>WhatsApp Arsalan (+92 318 0985887)</span>
-                  </a>
+                    <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-white/95 backdrop-blur-md p-3 border border-[#D4AF37]/30 flex items-center justify-between gap-2 shadow-md">
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#8C6207]">Fixed Daily Tariffs</div>
+                        <div className="text-xs font-extrabold text-slate-950 truncate">
+                          Rooms 8k–15k • Penthouse 50k • Cars 4.5k+
+                        </div>
+                      </div>
+                      <span className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-slate-950 text-[#F7E5A9] px-2.5 py-1.5 text-[11px] font-bold group-hover:bg-[#8C6207] group-hover:text-white transition-colors">
+                        <Play className="h-3 w-3 fill-current" />
+                        <span>Tours</span>
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
+            </section>
 
             {/* FAMOUS SEARCH CONSOLE: LIVE KEYWORD, RATE & SITELINKS ENGINE */}
             <FamousSearchBar
