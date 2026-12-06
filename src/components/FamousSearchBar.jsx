@@ -6,25 +6,16 @@ import {
   Flame, 
   Bed, 
   Crown, 
-  Mountain, 
-  UtensilsCrossed, 
   Video, 
   PhoneCall, 
-  Check, 
-  ArrowRight,
   ExternalLink,
   Share2,
-  Terminal,
   Compass,
   Building2,
   Trees,
-  Waves,
-  MapPin,
-  ShieldCheck,
-  Star,
   Car
 } from 'lucide-react';
-import { GOOGLE_TRENDING_HOT_SEARCHES } from '../data/seoKeywords';
+import { ALL_SEO_KEYWORDS, GOOGLE_TRENDING_HOT_SEARCHES } from '../data/seoKeywords';
 
 export default function FamousSearchBar({
   onSelectRoom,
@@ -192,16 +183,30 @@ export default function FamousSearchBar({
     ? famousKeys 
     : famousKeys.filter(k => k.category === activeCategory || (activeCategory === 'rates' && k.category === 'rates'));
 
-  // Query analysis for live intent detection with multiple search keywords
+  // Query analysis for live intent detection across all 600 indexed keywords
   const queryLower = searchQuery.toLowerCase().trim();
-  const isMatchingHotels = queryLower.includes('hotel') || queryLower.includes('serena') || queryLower.includes('marriott') || queryLower.includes('centaurus') || queryLower.includes('ramada') || queryLower.includes('top') || queryLower.includes('best') || queryLower.includes('f-6') || queryLower.includes('f-7') || queryLower.includes('blue area');
-  const isMatchingFarmhouse = queryLower.includes('farm') || queryLower.includes('pool') || queryLower.includes('swimming') || queryLower.includes('lawn') || queryLower.includes('chak') || queryLower.includes('shahzad') || queryLower.includes('bani gala') || queryLower.includes('simly') || queryLower.includes('estate');
-  const isMatchingPenthouse = queryLower.includes('pent') || queryLower.includes('50') || queryLower.includes('terrace') || queryLower.includes('bbq') || queryLower.includes('trend') || queryLower.includes('sky') || queryLower.includes('view');
-  const isMatchingSingle = queryLower.includes('single') || queryLower.includes('8') || queryLower.includes('8k') || queryLower.includes('1 bed') || queryLower.includes('one');
-  const isMatchingTwoBed = queryLower.includes('two') || queryLower.includes('2') || queryLower.includes('15') || queryLower.includes('15k') || queryLower.includes('double');
+  const isMatchingHotels = queryLower.includes('hotel') || queryLower.includes('serena') || queryLower.includes('marriott') || queryLower.includes('centaurus') || queryLower.includes('ramada') || queryLower.includes('elysium') || queryLower.includes('suite') || queryLower.includes('top') || queryLower.includes('best') || queryLower.includes('f-6') || queryLower.includes('f6') || queryLower.includes('f-7') || queryLower.includes('f7') || queryLower.includes('blue area') || queryLower.includes('diplomatic') || queryLower.includes('murree') || queryLower.includes('skardu') || queryLower.includes('hunza') || queryLower.includes('lahore') || queryLower.includes('karachi') || queryLower.includes('dubai') || queryLower.includes('maldives');
+  const isMatchingFarmhouse = queryLower.includes('farm') || queryLower.includes('pool') || queryLower.includes('swimming') || queryLower.includes('lawn') || queryLower.includes('chak') || queryLower.includes('shahzad') || queryLower.includes('bani gala') || queryLower.includes('simly') || queryLower.includes('estate') || queryLower.includes('mehndi') || queryLower.includes('picnic');
+  const isMatchingPenthouse = queryLower.includes('pent') || queryLower.includes('50') || queryLower.includes('terrace') || queryLower.includes('bbq') || queryLower.includes('trend') || queryLower.includes('sky') || queryLower.includes('view') || queryLower.includes('margalla') || queryLower.includes('shoot') || queryLower.includes('85');
+  const isMatchingSingle = queryLower.includes('single') || queryLower.includes('8k') || queryLower.includes('8000') || queryLower.includes('1 bed') || queryLower.includes('one bed') || queryLower.includes('studio');
+  const isMatchingTwoBed = queryLower.includes('two') || queryLower.includes('2 bed') || queryLower.includes('15k') || queryLower.includes('15000') || queryLower.includes('double') || queryLower.includes('family');
   const isMatchingVideos = queryLower.includes('video') || queryLower.includes('tour') || queryLower.includes('walk') || queryLower.includes('15') || queryLower.includes('live') || queryLower.includes('cinema');
-  const isMatchingAgents = queryLower.includes('agent') || queryLower.includes('usman') || queryLower.includes('arsalan') || queryLower.includes('whatsapp') || queryLower.includes('contact') || queryLower.includes('call') || queryLower.includes('number');
-  const isMatchingCars = queryLower.includes('car') || queryLower.includes('awan') || queryLower.includes('jawad') || queryLower.includes('rental') || queryLower.includes('drive') || queryLower.includes('alto') || queryLower.includes('civic') || queryLower.includes('corolla') || queryLower.includes('mg') || queryLower.includes('chauffeur') || queryLower.includes('transport') || queryLower.includes('airport pick');
+  const isMatchingAgents = queryLower.includes('agent') || queryLower.includes('usman') || queryLower.includes('arsalan') || queryLower.includes('whatsapp') || queryLower.includes('contact') || queryLower.includes('call') || queryLower.includes('number') || queryLower.includes('book') || queryLower.includes('voucher') || queryLower.includes('dts') || queryLower.includes('taap');
+  const isMatchingCars = queryLower.includes('car') || queryLower.includes('awan') || queryLower.includes('jawad') || queryLower.includes('rental') || queryLower.includes('rent a car') || queryLower.includes('drive') || queryLower.includes('alto') || queryLower.includes('city') || queryLower.includes('civic') || queryLower.includes('corolla') || queryLower.includes('mg') || queryLower.includes('suv') || queryLower.includes('chauffeur') || queryLower.includes('transport') || queryLower.includes('airport');
+
+  const matchingKeywordSuggestions = queryLower.length >= 2
+    ? ALL_SEO_KEYWORDS.filter((kw) => kw.toLowerCase().includes(queryLower)).slice(0, 8)
+    : [];
+
+  const hasAnyCardMatch =
+    isMatchingHotels ||
+    isMatchingFarmhouse ||
+    isMatchingPenthouse ||
+    isMatchingSingle ||
+    isMatchingTwoBed ||
+    isMatchingVideos ||
+    isMatchingAgents ||
+    isMatchingCars;
 
   return (
     <div id="famous-search-console" className="relative z-20 mb-8 rounded-3xl border-2 border-[#D4AF37]/50 bg-gradient-to-r from-white via-[#FFFDF8] to-[#FAF6ED] p-4 sm:p-6 shadow-xl shadow-[#D4AF37]/15 backdrop-blur-md">
@@ -641,8 +646,8 @@ export default function FamousSearchBar({
               </div>
             )}
 
-            {/* 7. VIP Concierge Desk Match */}
-            {isMatchingAgents && (
+            {/* 7. VIP Concierge Desk Match (also fallback when a specific location/phrase doesn't match a single card) */}
+            {(isMatchingAgents || !hasAnyCardMatch) && (
               <div className="rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 p-3 shadow-xs flex flex-col justify-between">
                 <div>
                   <span className="inline-flex items-center gap-1 rounded bg-[#25D366] text-white px-2 py-0.5 text-[10px] font-extrabold uppercase">
@@ -716,6 +721,22 @@ export default function FamousSearchBar({
               </div>
             )}
           </div>
+
+          {matchingKeywordSuggestions.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Related Searches:</span>
+              {matchingKeywordSuggestions.map((kw) => (
+                <button
+                  key={kw}
+                  type="button"
+                  onClick={() => setSearchQuery(kw)}
+                  className="rounded-full border border-[#D4AF37]/30 bg-white px-2.5 py-0.5 text-[11px] font-medium text-slate-700 hover:border-[#D4AF37] hover:text-[#8C6207]"
+                >
+                  {kw}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

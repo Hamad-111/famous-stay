@@ -71,6 +71,34 @@
     <link rel="preload" as="image" href="/apartment/trending-living-media.jpg" fetchpriority="high" />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
 
+    <!-- GOOGLE ADS & CONVERSION TRACKING FRAMEWORK -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      window.GOOGLE_ADS_ID = window.GOOGLE_ADS_ID || 'AW-FAMOUS_STAY';
+      gtag('js', new Date());
+      gtag('config', window.GOOGLE_ADS_ID);
+
+      window.trackGoogleAdsConversion = function(conversionAction, label) {
+        try {
+          if (typeof gtag === 'function') {
+            gtag('event', 'conversion', {
+              'send_to': window.GOOGLE_ADS_ID + '/' + (conversionAction || 'contact'),
+              'event_category': 'Lead',
+              'event_label': label || 'WhatsApp_Booking_Click'
+            });
+          }
+        } catch(e) {}
+      };
+
+      document.addEventListener('click', function(e) {
+        var target = e.target && e.target.closest('a');
+        if (target && target.href && target.href.indexOf('wa.me') !== -1) {
+          window.trackGoogleAdsConversion('whatsapp_lead', target.href);
+        }
+      });
+    </script>
+
     <!-- STRUCTURED DATA: ORGANIZATION BRAND AUTHORITY -->
     <script type="application/ld+json">
     {
@@ -147,6 +175,12 @@
           "position": 4,
           "name": "Trending Penthouse (50k)",
           "item": "https://www.famousstay.site/#penthouse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "AWAN RENTAL CARS Islamabad",
+          "item": "https://www.famousstay.site/#awan-rental-cars"
         }
       ]
     }
@@ -431,6 +465,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "The Penthouse includes a private open-air rooftop sky terrace with barbecue grill, panoramic Margalla Hills twilight views, an 85-inch 4K smart TV media wall, sculpted wave ambient LED lounge, arched vanity mirror entrance, 15 live video walkthroughs, and complimentary Prado airport transfer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the listings on Famous Stay officially verified and DTS accredited?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Famous Stay is compliant with Department of Tourist Services (DTS) license ISB-4921 and Travel Agents Association of Pakistan (TAAP) code #2841. Every hotel suite, penthouse, and farmhouse is physically inspected and verified."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I rent self-drive or chauffeur-driven cars in Islamabad through AWAN RENTAL CARS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AWAN RENTAL CARS offers verified daily self-drive and chauffeur cars in Islamabad: Suzuki Alto (Rs. 4,500/day), Honda City (Rs. 7,000/day), Honda Civic X (Rs. 10,000/day), Civic 11th Gen (Rs. 14,000-15,000/day), and MG HS SUV (Rs. 16,000/day). Book via WhatsApp with Jawad at 0334 2443388."
           }
         }
       ]
@@ -883,6 +933,17 @@
             <summary style="font-weight:bold;cursor:pointer;">What is included with the Trending Penthouse?</summary>
             <p style="margin-top:6px;color:#475569;">Includes private rooftop sky terrace with Margalla views, BBQ patio, 85&quot; media wall, wave ambient lounge, and 15 video walkthroughs.</p>
           </details>
+          <details style="margin-bottom:10px;padding:10px;background:#f8fafc;border-radius:8px;">
+            <summary style="font-weight:bold;cursor:pointer;">Can I rent self-drive or chauffeur cars through AWAN RENTAL CARS Islamabad?</summary>
+            <p style="margin-top:6px;color:#475569;">Yes: Suzuki Alto (Rs. 4,500/day), Honda City (Rs. 7,000/day), Civic X (Rs. 10,000/day), Civic 11th Gen (Rs. 14,000-15,000/day), and MG HS SUV (Rs. 16,000/day). Book via WhatsApp with Jawad at 0334 2443388.</p>
+          </details>
+        </section>
+
+        <section id="search-index-500" style="margin-bottom:30px;border-top:1px solid #e2e8f0;padding-top:20px;">
+          <h2 style="font-size:1.3rem;color:#0f172a;margin-bottom:10px;">Popular Islamabad &amp; Pakistan Search Index (600 Verified Queries)</h2>
+          <p style="color:#475569;line-height:1.6;font-size:0.9rem;">
+            Top hotels in Islamabad, Serena hotel alternative, Marriott Islamabad alternative, Centaurus hotel suites short stay, Elysium Tower serviced apartments, F-6 Super Market hotels, F-7 Jinnah Super guest suites, Blue Area executive suites, Diplomatic Enclave stays, Luxury farmhouse with swimming pool Islamabad, Chak Shahzad farmhouse rent, Bani Gala private pool villa, Trending luxury penthouse Margalla sky terrace 50k, Single bed room 8k, Two bed suite 15k, AWAN Rental Cars Islamabad, self-drive rent a car Islamabad, car without driver Islamabad, Honda Civic daily rent 10000, Suzuki Alto rental 4500, MG HS SUV 16000, Islamabad airport pick and drop transfer, Murree Skardu Hunza northern tours.
+          </p>
         </section>
       </main>
     </div>

@@ -2,29 +2,17 @@ import React, { useState } from 'react';
 import { 
   ChevronDown, 
   ChevronUp, 
-  Sparkles, 
-  ShieldCheck, 
   Award, 
-  MapPin, 
-  Star, 
-  CheckCircle2, 
-  PhoneCall, 
-  Flame, 
-  Bed, 
   Building2,
   Trees,
   Crown,
-  Waves,
-  UtensilsCrossed,
   ArrowRight,
-  ExternalLink,
   Search,
   Car
 } from 'lucide-react';
 import { SEO_KEYWORD_GROUPS, ALL_SEO_KEYWORDS } from '../data/seoKeywords';
 
 export default function SEOContentSection({ 
-  singleBedRoom, 
   twoBedRoom, 
   penthouseRoom, 
   farmhouseRoom, 
@@ -34,6 +22,7 @@ export default function SEOContentSection({
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const [activeKeywordTab, setActiveKeywordTab] = useState(0);
   const [showAllKeywords, setShowAllKeywords] = useState(false);
+  const [keywordFilter, setKeywordFilter] = useState('');
 
   const faqs = [
     {
@@ -361,7 +350,7 @@ export default function SEOContentSection({
               <span>Islamabad &amp; Pakistan Complete Stay Directory ({ALL_SEO_KEYWORDS.length} Indexed Search Terms)</span>
             </div>
             <h3 className="font-serif text-lg sm:text-2xl font-bold text-slate-900 mt-0.5">
-              Popular Searches: Top Hotels, Luxury Penthouses, Farmhouses &amp; 15 Video Walkthroughs
+              Popular Searches: Top Hotels, Penthouses, Farmhouses, AWAN Cars &amp; 15 Videos
             </h3>
           </div>
           <button
@@ -369,11 +358,22 @@ export default function SEOContentSection({
             onClick={() => setShowAllKeywords((prev) => !prev)}
             className="shrink-0 rounded-xl border border-[#D4AF37]/40 bg-[#FFFDF5] px-3.5 py-2 text-xs font-bold text-[#8C6207] hover:bg-[#FFF4D4] transition-colors"
           >
-            {showAllKeywords ? 'Show Single Category' : `View All ${ALL_SEO_KEYWORDS.length} Queries`}
+            {showAllKeywords ? 'Collapse Categories' : `Expand All ${ALL_SEO_KEYWORDS.length} Queries`}
           </button>
         </div>
 
-        {!showAllKeywords && (
+        <div className="mb-4 relative">
+          <Search className="h-4 w-4 text-[#8C6207] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={keywordFilter}
+            onChange={(e) => setKeywordFilter(e.target.value)}
+            placeholder={`Filter ${ALL_SEO_KEYWORDS.length} popular searches (e.g. centaurus, civic, chak shahzad, 8k, murree, self drive)...`}
+            className="w-full rounded-xl border border-[#D4AF37]/35 bg-[#FAF9F5] py-2 pl-10 pr-4 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#D4AF37] focus:bg-white focus:outline-none"
+          />
+        </div>
+
+        {!showAllKeywords && !keywordFilter.trim() && (
           <div className="flex flex-wrap gap-1.5 mb-4">
             {SEO_KEYWORD_GROUPS.map((group, idx) => (
               <button
@@ -392,15 +392,11 @@ export default function SEOContentSection({
           </div>
         )}
 
-        <div className="space-y-4">
-          {(showAllKeywords ? SEO_KEYWORD_GROUPS : [SEO_KEYWORD_GROUPS[activeKeywordTab]]).map((group) => (
-            <div key={group.category} className="rounded-xl border border-slate-100 bg-[#FAF9F5]/60 p-3.5">
-              <div className="text-xs font-bold text-slate-900 mb-2 flex items-center justify-between">
-                <span>{group.category}</span>
-                <span className="text-[10px] font-semibold text-[#8C6207]">{group.queries.length} keywords</span>
-              </div>
+        <div className="space-y-3">
+          {(() => {
+            const renderKeywordPills = (queries) => (
               <div className="flex flex-wrap gap-1.5">
-                {group.queries.map((kw) => (
+                {queries.map((kw) => (
                   <a
                     key={kw}
                     href={`/?search=${encodeURIComponent(kw)}#famous-search-console`}
@@ -410,8 +406,66 @@ export default function SEOContentSection({
                   </a>
                 ))}
               </div>
-            </div>
-          ))}
+            );
+
+            const filterText = keywordFilter.trim().toLowerCase();
+            if (filterText) {
+              const filteredGroups = SEO_KEYWORD_GROUPS.map((g) => ({
+                ...g,
+                queries: g.queries.filter((kw) => kw.toLowerCase().includes(filterText))
+              })).filter((g) => g.queries.length > 0);
+
+              if (filteredGroups.length === 0) {
+                return (
+                  <p className="text-xs text-slate-500 py-3">
+                    No matching keywords for &ldquo;{keywordFilter}&rdquo;. Try searching above in Famous Search Console.
+                  </p>
+                );
+              }
+
+              return filteredGroups.map((group) => (
+                <div key={group.category} className="rounded-xl border border-slate-100 bg-[#FAF9F5]/60 p-3.5">
+                  <div className="text-xs font-bold text-slate-900 mb-2 flex items-center justify-between">
+                    <span>{group.category}</span>
+                    <span className="text-[10px] font-semibold text-[#8C6207]">{group.queries.length} matches</span>
+                  </div>
+                  {renderKeywordPills(group.queries)}
+                </div>
+              ));
+            }
+
+            if (showAllKeywords) {
+              return SEO_KEYWORD_GROUPS.map((group) => (
+                <div key={group.category} className="rounded-xl border border-slate-100 bg-[#FAF9F5]/60 p-3.5">
+                  <div className="text-xs font-bold text-slate-900 mb-2 flex items-center justify-between">
+                    <span>{group.category}</span>
+                    <span className="text-[10px] font-semibold text-[#8C6207]">{group.queries.length} keywords</span>
+                  </div>
+                  {renderKeywordPills(group.queries)}
+                </div>
+              ));
+            }
+
+            return SEO_KEYWORD_GROUPS.map((group, idx) => (
+              <details
+                key={group.category}
+                open={idx === activeKeywordTab}
+                className="rounded-xl border border-slate-100 bg-[#FAF9F5]/60 p-3.5"
+              >
+                <summary
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActiveKeywordTab(idx);
+                  }}
+                  className="text-xs font-bold text-slate-900 cursor-pointer flex items-center justify-between list-none"
+                >
+                  <span>{group.category}</span>
+                  <span className="text-[10px] font-semibold text-[#8C6207]">{group.queries.length} keywords</span>
+                </summary>
+                <div className="mt-2.5">{renderKeywordPills(group.queries)}</div>
+              </details>
+            ));
+          })()}
         </div>
       </div>
     </section>

@@ -836,9 +836,7 @@ export default function ApartmentShowcase({
   const [selectedCategory, setSelectedCategory] = useState('all'); // 'all' | 'salons' | 'suites' | 'kitchen' | 'foyers'
   const [quadIndices, setQuadIndices] = useState([0, 1, 2, 3]); // 4 feeds for Quad-Vision
 
-  if (!apartment) return null;
-
-  const photos = apartment.images || [
+  const photos = apartment?.images || [
     "/apartment/trending-living-media.jpg",
     "/apartment/trending-terrace-bbq.jpg",
     "/apartment/trending-lounge-dining.jpg",
@@ -846,7 +844,7 @@ export default function ApartmentShowcase({
     "/apartment/trending-terrace-night.jpg"
   ];
 
-  const labels = apartment.imageLabels || [
+  const labels = apartment?.imageLabels || [
     "Grand Executive Salon with 85\" Smart TV & Fluted Acoustic Wall",
     "Open-Air Rooftop Sky Terrace with Barbecue & Mountain Views",
     "Sculpted Wave Ambient LED Lounge with Custom Velvet Sectional",
@@ -870,7 +868,7 @@ export default function ApartmentShowcase({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [lightboxPhotoIndex, photos.length]);
 
-  const rawVideos = apartment.videos || [
+  const rawVideos = apartment?.videos || [
     {
       url: "/apartment/videos/video-tour-1.mp4",
       title: "Emerald Executive Salon & Media Wall Tour",
@@ -1080,6 +1078,8 @@ export default function ApartmentShowcase({
   const handleApplyPreset = (indices) => {
     setQuadIndices(indices);
   };
+
+  if (!apartment) return null;
 
   return (
     <div 
