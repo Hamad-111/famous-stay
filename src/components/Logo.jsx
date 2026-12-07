@@ -61,7 +61,7 @@ export default function Logo({ size = 'default', showBadge = true, className = '
           </span>
 
           {showBadge && (
-            <span className="hidden xl:inline-flex items-center rounded-full border border-[#D4AF37]/40 bg-[#FFFDF5] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#8C6207]">
+            <span className="hidden 2xl:inline-flex items-center rounded-full border border-[#D4AF37]/40 bg-[#FFFDF5] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#8C6207]">
               Islamabad
             </span>
           )}

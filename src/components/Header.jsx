@@ -60,18 +60,17 @@ export default function Header({
         </div>
 
         {/* Center Navigation Tabs (Responsive: Desktop & Laptop) */}
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full border border-[#D4AF37]/30 bg-[#FAF9F5] p-1 shadow-xs shrink-0">
+        <nav className="hidden lg:flex items-center gap-0.5 rounded-full border border-[#D4AF37]/30 bg-[#FAF9F5] p-1 shadow-xs shrink-0">
           <button
             onClick={() => setActiveTab('explore')}
-            className={`flex items-center gap-1.5 xl:gap-2 rounded-full px-3 xl:px-4 py-1.5 xl:py-2 text-xs font-bold tracking-wide transition-all whitespace-nowrap ${
+            className={`flex items-center gap-1.5 rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold tracking-wide transition-all whitespace-nowrap ${
               activeTab === 'explore'
                 ? 'gold-btn text-slate-950 shadow-xs'
                 : 'text-slate-600 hover:text-slate-950 hover:bg-white/70'
             }`}
           >
             <Film className="h-3.5 w-3.5 text-[#8C6207] shrink-0" />
-            <span className="hidden xl:inline">Video Showcase</span>
-            <span className="xl:hidden">Showcase</span>
+            <span>Showcase</span>
           </button>
 
           <button
@@ -82,16 +81,15 @@ export default function Header({
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }, 100);
             }}
-            className="flex items-center gap-1.5 rounded-full px-3 xl:px-3.5 py-1.5 xl:py-2 text-xs font-bold tracking-wide text-slate-600 hover:text-slate-950 hover:bg-white/70 transition-all whitespace-nowrap"
+            className="flex items-center gap-1.5 rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold tracking-wide text-slate-600 hover:text-slate-950 hover:bg-white/70 transition-all whitespace-nowrap"
           >
             <Search className="h-3.5 w-3.5 text-[#8C6207] shrink-0" />
-            <span className="hidden xl:inline">Search Console</span>
-            <span className="xl:hidden">Search</span>
+            <span>Search</span>
           </button>
 
           <button
             onClick={() => setActiveTab('cars')}
-            className={`flex items-center gap-1.5 xl:gap-2 rounded-full px-3 xl:px-3.5 py-1.5 xl:py-2 text-xs font-bold tracking-wide transition-all whitespace-nowrap ${
+            className={`flex items-center gap-1.5 rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold tracking-wide transition-all whitespace-nowrap ${
               activeTab === 'cars'
                 ? 'gold-btn text-slate-950 shadow-xs'
                 : 'text-slate-600 hover:text-slate-950 hover:bg-white/70'
@@ -103,7 +101,7 @@ export default function Header({
 
           <button
             onClick={() => setActiveTab('ledger')}
-            className={`flex items-center gap-1.5 xl:gap-2 rounded-full px-3 xl:px-4 py-1.5 xl:py-2 text-xs font-bold tracking-wide transition-all whitespace-nowrap ${
+            className={`flex items-center gap-1.5 rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold tracking-wide transition-all whitespace-nowrap ${
               activeTab === 'ledger'
                 ? 'gold-btn text-slate-950 shadow-xs'
                 : 'text-slate-600 hover:text-slate-950 hover:bg-white/70'
@@ -112,7 +110,7 @@ export default function Header({
             <Briefcase className="h-3.5 w-3.5 text-[#8C6207] shrink-0" />
             <span>Bookings</span>
             {bookingsCount > 0 && (
-              <span className={`ml-0.5 rounded-full px-1.5 xl:px-2 py-0.5 text-[10px] font-extrabold ${
+              <span className={`ml-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
                 activeTab === 'ledger' ? 'bg-slate-950 text-[#F7E5A9]' : 'bg-[#D4AF37] text-slate-950'
               }`}>
                 {bookingsCount}
@@ -122,14 +120,14 @@ export default function Header({
 
           <button
             onClick={() => setActiveTab('commissions')}
-            className={`flex items-center gap-1.5 xl:gap-2 rounded-full px-3 xl:px-4 py-1.5 xl:py-2 text-xs font-bold tracking-wide transition-all whitespace-nowrap ${
+            className={`flex items-center gap-1.5 rounded-full px-2.5 xl:px-3 py-1.5 text-xs font-bold tracking-wide transition-all whitespace-nowrap ${
               activeTab === 'commissions'
                 ? 'gold-btn text-slate-950 shadow-xs'
                 : 'text-slate-600 hover:text-slate-950 hover:bg-white/70'
             }`}
           >
             <DollarSign className="h-3.5 w-3.5 text-[#8C6207] shrink-0" />
-            <span className="hidden xl:inline">Earnings</span>
+            <span className="hidden 2xl:inline">Earnings</span>
             <span className="rounded-full bg-[#D4AF37]/25 px-2 py-0.5 text-[10px] font-extrabold text-[#8C6207]">
               {currencySymbol}{totalCommissions.toLocaleString()}
             </span>
@@ -157,7 +155,7 @@ export default function Header({
               </div>
 
               {/* Overlapping Agent Avatars */}
-              <div className="hidden sm:flex items-center -space-x-1.5 shrink-0">
+              <div className="hidden 2xl:flex items-center -space-x-1.5 shrink-0">
                 <img
                   src="/agent-usman.jpg"
                   alt="Usman"
@@ -171,8 +169,8 @@ export default function Header({
               </div>
 
               <span className="text-[11px] sm:text-xs font-bold text-emerald-900 group-hover:text-emerald-950">
-                <span className="hidden sm:inline">24/7 VIP Concierge</span>
-                <span className="sm:hidden">VIP Desk</span>
+                <span className="hidden xl:inline">VIP Concierge</span>
+                <span className="xl:hidden">VIP Desk</span>
               </span>
 
               <ChevronDown className={`h-3 w-3 text-emerald-700 transition-transform duration-200 shrink-0 ${conciergeDropdownOpen ? 'rotate-180' : ''}`} />
