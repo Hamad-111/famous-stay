@@ -6,24 +6,15 @@ import {
   CheckCircle2, 
   ShieldCheck, 
   Copy, 
-  Sparkles, 
   MapPin, 
-  Calendar, 
-  Clock, 
   Crown,
-  FileCheck,
-  Send,
-  ExternalLink,
-  Award,
-  Download,
-  Building
+  ExternalLink
 } from 'lucide-react';
 
 import Logo from './Logo';
 
 export default function VoucherModal({ 
   booking, 
-  currency, 
   onClose, 
   onViewLedger 
 }) {

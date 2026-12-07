@@ -5,17 +5,10 @@ import {
   Lock, 
   Eye, 
   EyeOff, 
-  Building2, 
-  User, 
-  Phone, 
-  MapPin, 
   ShieldCheck, 
   Sparkles, 
   ArrowRight, 
-  CheckCircle2, 
-  FileText,
-  KeyRound,
-  HelpCircle
+  CheckCircle2
 } from 'lucide-react';
 import Logo from './Logo';
 

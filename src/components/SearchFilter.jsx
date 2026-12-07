@@ -1,20 +1,13 @@
 import React, { useState } from 'react';
 import { 
-  Search, 
   MapPin, 
   Calendar, 
   Users, 
   SlidersHorizontal, 
-  Sparkles, 
   Check, 
-  X,
-  Percent,
   Layers,
   ChevronDown,
-  Building,
-  ShieldCheck,
-  Compass,
-  ArrowRight
+  Compass
 } from 'lucide-react';
 import { DESTINATIONS, CATEGORIES } from '../data/hotels';
 

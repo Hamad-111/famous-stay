@@ -114,7 +114,7 @@ export default function SEOContentSection({
         </article>
 
         {/* 2. Luxury Farmhouses in Islamabad */}
-        <article className="rounded-2xl border border-emerald-300 bg-emerald-50/30 p-5 hover:border-emerald-500 transition-all flex flex-col justify-between">
+        <article id="farmhouse" className="scroll-mt-24 rounded-2xl border border-emerald-300 bg-emerald-50/30 p-5 hover:border-emerald-500 transition-all flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-md border border-emerald-300 flex items-center gap-1">
@@ -365,7 +365,10 @@ export default function SEOContentSection({
         <div className="mb-4 relative">
           <Search className="h-4 w-4 text-[#8C6207] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
+            id="seo-keyword-filter"
+            name="keywordFilter"
             type="text"
+            aria-label="Filter 600 popular hospitality and car rental search queries"
             value={keywordFilter}
             onChange={(e) => setKeywordFilter(e.target.value)}
             placeholder={`Filter ${ALL_SEO_KEYWORDS.length} popular searches (e.g. centaurus, civic, chak shahzad, 8k, murree, self drive)...`}

@@ -2,19 +2,14 @@ import React from 'react';
 import { 
   X, 
   DollarSign, 
-  TrendingUp, 
   Award, 
   Calendar, 
-  CheckCircle2, 
-  ArrowUpRight, 
-  ShieldCheck, 
   CreditCard 
 } from 'lucide-react';
 
 export default function CommissionSummaryModal({ 
   totalCommissions, 
   bookingsCount, 
-  currency, 
   onClose 
 }) {
   // Currency is strictly in Pakistani Rupees (PKR)

@@ -131,7 +131,7 @@ export default function App() {
   const [showCommissionModal, setShowCommissionModal] = useState(false);
   const [toast, setToast] = useState(null);
 
-  // Sync document title dynamically for tab and room selection states
+  // Sync document title & canonical link dynamically for SEO consistency
   useEffect(() => {
     const activeRoom = selectedRoomForBooking || selectedRoomForModal;
     if (activeRoom?.name) {
@@ -141,7 +141,12 @@ export default function App() {
     } else if (activeTab === 'ledger') {
       document.title = 'Agent Bookings & Reservation Ledger | Famous Stay Islamabad';
     } else {
-      document.title = 'Famous Stay Islamabad | Top Hotels, Pool Farmhouses & Trending Luxury Penthouse';
+      document.title = 'Famous Stay Islamabad | Luxury Penthouse, Top Hotels, Pool Farmhouses & AWAN Cars';
+    }
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', 'https://www.famousstay.site/');
     }
   }, [activeTab, selectedRoomForModal, selectedRoomForBooking]);
 
@@ -357,7 +362,7 @@ export default function App() {
             />
 
             {/* OFFICIAL FIXED DAILY RATE CARD (Single Bed 8k, Two Bed 15k, Penthouse 50k) */}
-            <div className="mb-8 rounded-3xl border border-[#D4AF37]/35 bg-white p-5 sm:p-7 shadow-sm">
+            <div id="famous-hotels" className="scroll-mt-24 mb-8 rounded-3xl border border-[#D4AF37]/35 bg-white p-5 sm:p-7 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                 <div>
                   <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-[#8C6207]">
@@ -445,7 +450,7 @@ export default function App() {
                 </div>
 
                 {/* 3. Luxury Penthouse - 50k / day */}
-                <div className="rounded-2xl border-2 border-[#D4AF37] bg-gradient-to-br from-[#FFFDF8] via-white to-[#FAF5E6] p-4 sm:p-5 shadow-md ring-2 ring-[#D4AF37]/25 flex flex-col justify-between">
+                <div id="penthouse" className="scroll-mt-24 rounded-2xl border-2 border-[#D4AF37] bg-gradient-to-br from-[#FFFDF8] via-white to-[#FAF5E6] p-4 sm:p-5 shadow-md ring-2 ring-[#D4AF37]/25 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-rose-700 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-white shadow-sm">
@@ -589,22 +594,23 @@ export default function App() {
               </div>
             </div>
 
-            {/* Column 2: Partner Agency Services */}
+            {/* Column 2: Quick Navigation & Partner Privileges */}
             <div className="space-y-3">
               <div className="font-serif text-sm font-bold uppercase tracking-wider text-[#8C6207]">
-                Agency Privileges
+                Quick Directory
               </div>
               <ul className="space-y-2 text-xs text-slate-600">
-                <li><span>18% Wholesale Net Margins in PKR</span></li>
-                <li><span>Official PDF Client Vouchers</span></li>
-                <li><span>Bank Alfalah & HBL Settlements</span></li>
-                <li><span>VIP Airport Prado Transfers</span></li>
-                <li><span>1080p Verified Multi-Frame Video Tours</span></li>
+                <li><a href="#famous-hotels" className="hover:text-[#8C6207] transition-colors">Top Islamabad Suites (8k–15k)</a></li>
+                <li><a href="#penthouse" className="hover:text-[#8C6207] transition-colors">Trending Margalla Penthouse (50k)</a></li>
+                <li><a href="#farmhouse" className="hover:text-[#8C6207] transition-colors">Chak Shahzad Pool Farmhouses (60k)</a></li>
+                <li><a href="#awan-rental-cars" className="hover:text-[#8C6207] transition-colors">AWAN Rental Cars Fleet (4.5k–16k)</a></li>
+                <li><a href="#apartment-video-showcase" className="hover:text-[#8C6207] transition-colors">15 HD Video Walkthrough Tours</a></li>
+                <li><a href="#search-index-500" className="hover:text-[#8C6207] transition-colors">600+ Islamabad Search Directory</a></li>
               </ul>
             </div>
 
             {/* Column 3: 24/7 Agent Desk Contact in Pakistan */}
-            <div className="space-y-3">
+            <div id="agent-concierge-desk" className="scroll-mt-24 space-y-3">
               <div className="font-serif text-sm font-bold uppercase tracking-wider text-[#8C6207]">
                 24/7 Agent Desk (Pakistan)
               </div>

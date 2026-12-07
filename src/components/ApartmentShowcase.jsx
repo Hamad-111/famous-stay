@@ -6,7 +6,6 @@ import {
   Maximize, 
   Users, 
   Bed, 
-  TrendingUp, 
   ArrowRight, 
   Eye, 
   ShieldCheck, 
@@ -17,20 +16,15 @@ import {
   Pause,
   Volume2,
   VolumeX,
-  Phone,
   Film,
   ChevronLeft,
   ChevronRight,
   X,
   Maximize2,
   Grid,
-  Columns,
   Layers,
   Tv,
-  SlidersHorizontal,
-  Radio,
-  Video,
-  RotateCcw
+  SlidersHorizontal
 } from 'lucide-react';
 
 /* 
@@ -311,7 +305,7 @@ function QuadVideoWall({
 
   // Update audio states across the 4 quadrant videos
   useEffect(() => {
-    videoRefs.forEach((ref, idx) => {
+    [ref0, ref1, ref2, ref3].forEach((ref, idx) => {
       if (ref.current) {
         if (isAllMuted) {
           ref.current.muted = true;

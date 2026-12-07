@@ -5,23 +5,15 @@ import {
   Filter, 
   Calendar, 
   DollarSign, 
-  ExternalLink, 
-  Printer, 
-  Mail, 
-  MapPin, 
-  Users, 
   ShieldCheck, 
   CheckCircle2, 
-  ArrowUpRight, 
   TrendingUp,
   FileText,
-  Clock,
   Sparkles
 } from 'lucide-react';
 
 export default function AgentLedger({ 
   bookings, 
-  currency, 
   onViewVoucher, 
   onNewBookingClick 
 }) {

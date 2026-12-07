@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   Search, 
   X, 
@@ -25,10 +25,15 @@ export default function FamousSearchBar({
   farmhouseRoom,
   famousHotelRoom
 }) {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeKey, setActiveKey] = useState(null);
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [copiedLink, setCopiedLink] = useState(false);
+  const getInitialUrlSearch = () => {
+    try {
+      if (typeof window !== 'undefined' && window.location.search) {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('search') || params.get('q') || '';
+      }
+    } catch {}
+    return '';
+  };
 
   // Famous Search Keys / Popular Hotkeys
   const famousKeys = [
@@ -106,27 +111,24 @@ export default function FamousSearchBar({
     }
   ];
 
-  // Google Search Console & Sitelinks URL parameter listener:
-  useEffect(() => {
-    try {
-      if (typeof window !== 'undefined' && window.location.search) {
-        const params = new URLSearchParams(window.location.search);
-        const q = params.get('search') || params.get('q');
-        if (q) {
-          setSearchQuery(q);
-          const matched = famousKeys.find(
-            (k) => k.label.toLowerCase().includes(q.toLowerCase()) || k.id.toLowerCase().includes(q.toLowerCase())
-          );
-          if (matched) {
-            setActiveKey(matched.id);
-            setActiveCategory(matched.category || 'all');
-          }
-        }
-      }
-    } catch {
-      // Ignore if URLSearchParams is unavailable
-    }
-  }, []);
+  const [searchQuery, setSearchQuery] = useState(() => getInitialUrlSearch());
+  const [activeKey, setActiveKey] = useState(() => {
+    const q = getInitialUrlSearch();
+    if (!q) return null;
+    const matched = famousKeys.find(
+      (k) => k.label.toLowerCase().includes(q.toLowerCase()) || k.id.toLowerCase().includes(q.toLowerCase())
+    );
+    return matched ? matched.id : null;
+  });
+  const [activeCategory, setActiveCategory] = useState(() => {
+    const q = getInitialUrlSearch();
+    if (!q) return 'all';
+    const matched = famousKeys.find(
+      (k) => k.label.toLowerCase().includes(q.toLowerCase()) || k.id.toLowerCase().includes(q.toLowerCase())
+    );
+    return matched?.category || 'all';
+  });
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const handleKeyClick = (key) => {
     setActiveKey(key.id);
@@ -141,7 +143,7 @@ export default function FamousSearchBar({
     } catch {}
 
     if (key.action === 'videos') {
-      const el = document.getElementById('primary-cinema-player') || document.getElementById('apartment-video-showroom');
+      const el = document.getElementById('primary-cinema-player') || document.getElementById('apartment-video-showcase');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     } else if (key.action === 'agents') {
       const el = document.getElementById('agent-concierge-desk');
@@ -338,7 +340,10 @@ export default function FamousSearchBar({
           <Search className="h-5 w-5" />
         </div>
         <input
+          id="famous-search-input"
+          name="search"
           type="text"
+          aria-label="Search Islamabad hotels, pool farmhouses, luxury penthouse, and AWAN rental cars"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search hotels, Chak Shahzad farmhouse, 50k penthouse, Honda Civic, Alto..."
@@ -520,7 +525,7 @@ export default function FamousSearchBar({
                 <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
                   <button
                     onClick={() => {
-                      const el = document.getElementById('primary-cinema-player') || document.getElementById('apartment-video-showroom');
+                      const el = document.getElementById('primary-cinema-player') || document.getElementById('apartment-video-showcase');
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }}
                     className="text-[11px] font-bold text-slate-700 hover:text-slate-950 flex items-center gap-1"
@@ -612,7 +617,7 @@ export default function FamousSearchBar({
                 </div>
                 <button
                   onClick={() => {
-                    const el = document.getElementById('primary-cinema-player') || document.getElementById('apartment-video-showroom');
+                    const el = document.getElementById('primary-cinema-player') || document.getElementById('apartment-video-showcase');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className="mt-2.5 w-full bg-[#D4AF37] hover:bg-[#E5C07B] text-slate-950 font-bold rounded-lg py-1.5 text-xs text-center transition-colors"

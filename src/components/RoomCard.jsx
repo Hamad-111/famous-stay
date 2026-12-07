@@ -5,22 +5,18 @@ import {
   Maximize, 
   Users, 
   Bed, 
-  Sparkles, 
   ChevronLeft, 
   ChevronRight, 
   CheckCircle2, 
   ArrowRight, 
-  ShieldCheck, 
   TrendingUp, 
   Eye, 
-  Crown,
   Play
 } from 'lucide-react';
 
 export default function RoomCard({ 
   room, 
   nights, 
-  currency, 
   onSelectRoom, 
   onBookRoom 
 }) {
@@ -44,7 +40,6 @@ export default function RoomCard({
 
   const totalClientPrice = clientRatePerNight * nights;
   const totalAgentCommission = agentCommissionPerNight * nights;
-  const totalAgentNet = totalClientPrice - totalAgentCommission;
 
   return (
     <div className="luxury-card-white group relative flex flex-col overflow-hidden rounded-3xl border border-[#D4AF37]/35 shadow-lg shadow-black/5 hover:border-[#D4AF37] hover:shadow-xl hover:shadow-[#D4AF37]/15 transition-all duration-300 bg-white text-slate-800">

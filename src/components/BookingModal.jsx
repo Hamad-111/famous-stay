@@ -1,20 +1,14 @@
 import React, { useState } from 'react';
 import { 
   X, 
-  Check, 
   ArrowRight, 
   ArrowLeft, 
-  User, 
   Mail, 
   Phone, 
   CreditCard, 
   Sparkles, 
-  Calendar, 
-  ShieldCheck, 
   DollarSign, 
-  FileText, 
   Lock,
-  Plus,
   Car,
   Wine,
   UtensilsCrossed,
@@ -26,10 +20,20 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
+function generateAgentPnr() {
+  return `VIP-${Math.floor(1000 + Math.random() * 9000)}-PK`;
+}
+
+function generateBookingMeta(city) {
+  return {
+    id: `FS-${Math.floor(10000 + Math.random() * 90000)}-${city.substring(0, 3).toUpperCase()}`,
+    bookingDate: new Date().toISOString().split('T')[0]
+  };
+}
+
 export default function BookingModal({ 
   room, 
   initialDates, 
-  currency, 
   onClose, 
   onBookingComplete 
 }) {
@@ -37,7 +41,7 @@ export default function BookingModal({
   const [previewPhotoIndex, setPreviewPhotoIndex] = useState(0);
 
   // Client Details Form State
-  const [clientForm, setClientForm] = useState({
+  const [clientForm, setClientForm] = useState(() => ({
     salutation: 'Mr.',
     firstName: '',
     lastName: '',
@@ -46,11 +50,11 @@ export default function BookingModal({
     country: 'Pakistan',
     passportNumber: '',
     additionalGuests: '',
-    agentPnr: `VIP-${Math.floor(1000 + Math.random() * 9000)}-PK`,
+    agentPnr: generateAgentPnr(),
     paymentMode: 'Bank Alfalah Corporate Transfer',
     specialRequests: '',
     selectedAddons: []
-  });
+  }));
 
   const [formErrors, setFormErrors] = useState({});
 
@@ -169,11 +173,11 @@ export default function BookingModal({
       colors: ['#F7E5A9', '#E5C07B', '#3B82F6', '#1D4ED8', '#FFFFFF']
     });
 
-    const newBookingId = `FS-${Math.floor(10000 + Math.random() * 90000)}-${room.city.substring(0, 3).toUpperCase()}`;
+    const { id: newBookingId, bookingDate } = generateBookingMeta(room.city);
 
     const newBookingRecord = {
       id: newBookingId,
-      bookingDate: new Date().toISOString().split('T')[0],
+      bookingDate,
       clientName: `${clientForm.salutation} ${clientForm.firstName} ${clientForm.lastName}`,
       clientEmail: clientForm.email,
       clientPhone: clientForm.phone,

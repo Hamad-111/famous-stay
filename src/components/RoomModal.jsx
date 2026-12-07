@@ -6,18 +6,13 @@ import {
   Maximize, 
   Users, 
   Bed, 
-  Sparkles, 
   ShieldCheck, 
   Check, 
   Clock, 
   Award, 
   ArrowRight,
-  TrendingUp,
-  Share2,
-  Calendar,
   Play,
   Camera,
-  Film,
   Volume2,
   VolumeX
 } from 'lucide-react';
@@ -25,7 +20,6 @@ import {
 export default function RoomModal({ 
   room, 
   nights, 
-  currency, 
   onClose, 
   onBookNow 
 }) {
@@ -40,7 +34,6 @@ export default function RoomModal({
   const currencySymbol = 'Rs. ';
   const clientRatePerNight = room.clientRate;
   const agentCommissionPerNight = Math.round(room.clientRate * (room.agentCommissionPct / 100));
-  const agentNetPerNight = clientRatePerNight - agentCommissionPerNight;
 
   const totalClientPrice = clientRatePerNight * nights;
   const totalAgentCommission = agentCommissionPerNight * nights;
